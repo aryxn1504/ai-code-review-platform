@@ -2,8 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { GitBranch, Plus, Link as LinkIcon, Trash2, FolderGit2, ExternalLink, Search, Zap } from "lucide-react";
-import Link from "next/link";
+import { Plus, Trash2, FolderGit2, ExternalLink, Search, Zap } from "lucide-react";
 
 interface Repository {
   id: string;
