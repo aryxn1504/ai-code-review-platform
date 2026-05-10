@@ -2,12 +2,12 @@
 
 import { motion } from "framer-motion";
 import {
-  GitBranch, Zap, AlertTriangle, Shield, TrendingUp, Clock,
-  CheckCircle, XCircle, Activity,
+  GitBranch, Zap, AlertTriangle, Shield, Clock,
+  CheckCircle, Activity,
 } from "lucide-react";
 import {
   AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip,
-  ResponsiveContainer, PieChart, Pie, Cell, BarChart, Bar,
+  ResponsiveContainer, PieChart, Pie, Cell,
 } from "recharts";
 
 const statsCards = [
@@ -64,13 +64,11 @@ const item = { hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0 } };
 export default function DashboardPage() {
   return (
     <div className="space-y-8">
-      {/* Header */}
       <div>
         <h1 className="text-3xl font-bold text-white">Dashboard</h1>
         <p className="text-gray-400 mt-1">Your AI code intelligence overview</p>
       </div>
 
-      {/* Stats Grid */}
       <motion.div
         variants={container}
         initial="hidden"
@@ -94,9 +92,7 @@ export default function DashboardPage() {
         })}
       </motion.div>
 
-      {/* Charts Row */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Area Chart */}
         <motion.div
           initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}
           className="glass-panel p-5 lg:col-span-2"
@@ -136,7 +132,6 @@ export default function DashboardPage() {
           </ResponsiveContainer>
         </motion.div>
 
-        {/* Pie Chart */}
         <motion.div
           initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}
           className="glass-panel p-5"
@@ -169,7 +164,6 @@ export default function DashboardPage() {
         </motion.div>
       </div>
 
-      {/* Recent Reviews Table */}
       <motion.div
         initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}
         className="glass-panel p-5"

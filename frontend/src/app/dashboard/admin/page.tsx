@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
-import { Users, GitBranch, Zap, Clock, TrendingUp, CheckCircle, XCircle, Shield } from "lucide-react";
+import { Users, GitBranch, Zap, Clock, CheckCircle, XCircle, Shield } from "lucide-react";
 
 const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
 
@@ -12,7 +12,9 @@ interface AdminStats {
   recentReviews: { id: string; repo_name: string; status: string; issues_found: number; created_at: string }[];
 }
 
-const cards = [
+type StatKey = keyof AdminStats["stats"];
+
+const cards: { key: StatKey; label: string; icon: any; color: string }[] = [
   { key: "totalUsers", label: "Total Users", icon: Users, color: "blue" },
   { key: "totalRepositories", label: "Repositories", icon: GitBranch, color: "purple" },
   { key: "totalReviews", label: "AI Reviews", icon: Zap, color: "yellow" },
@@ -31,13 +33,18 @@ export default function AdminPage() {
   const [loading, setLoading] = useState(true);
   const token = typeof window !== "undefined" ? localStorage.getItem("token") : "";
 
-  useEffect(() => {
+  const fetchStats = useCallback(() => {
+    if (!token) return;
     fetch(`${API}/admin/stats`, { headers: { Authorization: `Bearer ${token}` } })
       .then((r) => r.json())
       .then(setData)
       .catch(console.error)
       .finally(() => setLoading(false));
-  }, []);
+  }, [token]);
+
+  useEffect(() => {
+    fetchStats();
+  }, [fetchStats]);
 
   const stats = data?.stats || { totalUsers: 0, totalRepositories: 0, totalReviews: 0, pendingReviews: 0 };
 
@@ -51,11 +58,10 @@ export default function AdminPage() {
         </div>
       </div>
 
-      {/* Stats */}
       <div className="grid grid-cols-2 xl:grid-cols-4 gap-4">
         {cards.map((c, i) => {
           const Icon = c.icon;
-          const value = (stats as any)[c.key] ?? 0;
+          const value = stats[c.key] ?? 0;
           return (
             <motion.div key={c.key} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.08 }} className="glass-panel p-5">
@@ -70,7 +76,6 @@ export default function AdminPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Recent Users */}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}
           className="glass-panel p-5">
           <h3 className="text-white font-semibold mb-4 flex items-center gap-2">
@@ -102,7 +107,6 @@ export default function AdminPage() {
           )}
         </motion.div>
 
-        {/* Recent Reviews */}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45 }}
           className="glass-panel p-5">
           <h3 className="text-white font-semibold mb-4 flex items-center gap-2">

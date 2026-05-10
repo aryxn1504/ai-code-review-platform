@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { BarChart2, TrendingUp, TrendingDown, Minus } from "lucide-react";
+import { TrendingUp, TrendingDown } from "lucide-react";
 import {
   AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip,
   ResponsiveContainer, BarChart, Bar, RadarChart, PolarGrid,
@@ -42,7 +42,6 @@ export default function AnalyticsPage() {
         <p className="text-gray-400 mt-1">Code quality trends and metrics over time</p>
       </div>
 
-      {/* KPIs */}
       <div className="grid grid-cols-2 xl:grid-cols-4 gap-4">
         {[
           { label: "Avg Code Score", value: "74", trend: "+6 pts", up: true },
@@ -63,7 +62,6 @@ export default function AnalyticsPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Score trend */}
         <div className="glass-panel p-5">
           <h3 className="text-white font-semibold mb-1">Code Quality Score Trend</h3>
           <p className="text-gray-500 text-xs mb-4">Weekly average across all repositories</p>
@@ -84,7 +82,6 @@ export default function AnalyticsPage() {
           </ResponsiveContainer>
         </div>
 
-        {/* Radar */}
         <div className="glass-panel p-5">
           <h3 className="text-white font-semibold mb-1">Quality Dimensions</h3>
           <p className="text-gray-500 text-xs mb-4">Multi-axis code quality radar</p>
@@ -97,7 +94,6 @@ export default function AnalyticsPage() {
           </ResponsiveContainer>
         </div>
 
-        {/* Per-repo bar chart */}
         <div className="glass-panel p-5 lg:col-span-2">
           <h3 className="text-white font-semibold mb-1">Score by Repository</h3>
           <p className="text-gray-500 text-xs mb-4">Latest review score for each repo</p>

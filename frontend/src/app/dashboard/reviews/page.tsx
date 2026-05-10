@@ -3,9 +3,9 @@
 import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Zap, Upload, AlertTriangle, ShieldAlert, TrendingDown,
+  Zap, Upload, AlertTriangle, ShieldAlert,
   Lightbulb, ChevronDown, ChevronUp, Code, CheckCircle,
-  FileCode, Loader2, Copy, Download,
+  FileCode, Loader2,
 } from "lucide-react";
 import toast from "react-hot-toast";
 
@@ -138,14 +138,14 @@ export default function ReviewsPage() {
       
       if (r.status === 202) {
         toast.success("Review added to queue. You will be notified when it's ready.");
-        // We stay in loading state or show a 'queued' message
       } else {
         setReport(data.report);
         setTab("issues");
         setLoading(false);
       }
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "Review failed";
+      setError(msg);
       setLoading(false);
     }
   };
@@ -163,7 +163,6 @@ export default function ReviewsPage() {
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
-        {/* Input Panel */}
         <div className="glass-panel p-5 space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -195,7 +194,6 @@ export default function ReviewsPage() {
           </button>
         </div>
 
-        {/* Results Panel */}
         <div className="glass-panel p-5 flex flex-col min-h-[500px]">
           {!report && !loading && (
             <div className="flex-1 flex flex-col items-center justify-center text-center">
@@ -217,7 +215,6 @@ export default function ReviewsPage() {
 
           {report && (
             <div className="flex flex-col gap-4 h-full">
-              {/* Score header */}
               <div className="flex items-center justify-between pb-3 border-b border-white/10">
                 <div>
                   <div className="flex items-center gap-2 mb-1">
@@ -234,10 +231,8 @@ export default function ReviewsPage() {
                 </div>
               </div>
 
-              {/* Summary */}
               <p className="text-gray-400 text-sm">{report.summary}</p>
 
-              {/* Severity badges */}
               <div className="flex flex-wrap gap-2">
                 {Object.entries(severityCounts).map(([sev, count]) => (
                   <span key={sev} className={`text-xs px-2.5 py-1 rounded-full border ${severityConfig[sev]?.color}`}>
@@ -246,7 +241,6 @@ export default function ReviewsPage() {
                 ))}
               </div>
 
-              {/* Tabs */}
               <div className="flex gap-1 bg-white/5 rounded-lg p-1">
                 {(["issues", "metrics", "docs"] as const).map((t) => (
                   <button key={t} onClick={() => setTab(t)}
@@ -256,7 +250,6 @@ export default function ReviewsPage() {
                 ))}
               </div>
 
-              {/* Tab Content */}
               <div className="flex-1 overflow-y-auto space-y-3 pr-1">
                 {tab === "issues" && report.issues.map((issue, i) => <IssueCard key={i} issue={issue} />)}
                 {tab === "metrics" && (

@@ -19,7 +19,7 @@ const roleConfig: Record<string, { icon: React.ReactNode; color: string; label: 
 
 export default function TeamPage() {
   const [invite, setInvite] = useState("");
-  const [members, setMembers] = useState(mockMembers);
+  const [members] = useState(mockMembers);
 
   return (
     <div className="space-y-6 max-w-3xl">
@@ -28,7 +28,6 @@ export default function TeamPage() {
         <p className="text-gray-400 mt-1">Manage members and collaborate on code reviews</p>
       </div>
 
-      {/* Workspace card */}
       <div className="glass-panel p-5 flex items-center gap-4">
         <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-2xl font-bold text-white">M</div>
         <div>
@@ -37,7 +36,6 @@ export default function TeamPage() {
         </div>
       </div>
 
-      {/* Invite */}
       <div className="glass-panel p-5">
         <h3 className="text-white font-semibold mb-4 flex items-center gap-2"><UserPlus className="w-4 h-4 text-primary" />Invite Member</h3>
         <div className="flex gap-3">
@@ -46,7 +44,6 @@ export default function TeamPage() {
         </div>
       </div>
 
-      {/* Members list */}
       <div className="glass-panel p-5">
         <h3 className="text-white font-semibold mb-4 flex items-center gap-2">
           <Users className="w-4 h-4 text-primary" />Members <span className="text-gray-500 font-normal">({members.length})</span>

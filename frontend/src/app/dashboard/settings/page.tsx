@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Settings, User, Key, Bell, Palette, Shield } from "lucide-react";
+import { User, Key, Bell } from "lucide-react";
 
 export default function SettingsPage() {
   return (

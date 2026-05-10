@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { GitBranch, Plus, Link as LinkIcon, Trash2, Github, FolderGit2, ExternalLink, Search, Zap } from "lucide-react";
 import Link from "next/link";
@@ -28,16 +28,17 @@ export default function RepositoriesPage() {
 
   const token = typeof window !== "undefined" ? localStorage.getItem("token") : "";
 
-  const fetchRepos = async () => {
+  const fetchRepos = useCallback(async () => {
+    if (!token) return;
     try {
       const r = await fetch(`${API}/repositories`, { headers: { Authorization: `Bearer ${token}` } });
       const data = await r.json();
       setRepos(Array.isArray(data) ? data : []);
     } catch { setRepos([]); }
     finally { setLoading(false); }
-  };
+  }, [token]);
 
-  useEffect(() => { fetchRepos(); }, []);
+  useEffect(() => { fetchRepos(); }, [fetchRepos]);
 
   const handleAdd = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -91,7 +92,6 @@ export default function RepositoriesPage() {
         </button>
       </div>
 
-      {/* Search */}
       <div className="relative">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
         <input
@@ -102,7 +102,6 @@ export default function RepositoriesPage() {
         />
       </div>
 
-      {/* Repo Grid */}
       {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
           {[...Array(6)].map((_, i) => (
@@ -202,7 +201,6 @@ export default function RepositoriesPage() {
         </motion.div>
       )}
 
-      {/* Add Modal */}
       <AnimatePresence>
         {showAdd && (
           <motion.div

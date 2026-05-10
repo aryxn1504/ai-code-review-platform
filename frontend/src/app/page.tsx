@@ -1,8 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Link from "next/link";
 import { Code2, Zap, Shield, Bot, ArrowRight, GitFork, Star, GitBranch } from "lucide-react";
+import Link from "next/link";
 
 const features = [
   {
@@ -90,7 +90,7 @@ export default function HomePage() {
               <div><span className="text-purple-400">function </span><span className="text-blue-300">authenticateUser</span><span className="text-white">(token: string) {"{"}</span></div>
               <div className="pl-4 flex items-start gap-3">
                 <span className="text-red-400 text-xs mt-0.5 shrink-0">⚠ CRITICAL</span>
-                <span className="text-gray-500">// Token not validated against secret — JWT_SECRET missing</span>
+                <span className="text-gray-500">{"// Token not validated against secret — JWT_SECRET missing"}</span>
               </div>
               <div className="pl-4"><span className="text-blue-400">const </span><span className="text-white">decoded = jwt.decode(token);</span></div>
               <div className="pl-4 bg-red-500/10 border-l-2 border-red-500 px-3 py-1 rounded-r text-red-300 text-xs">

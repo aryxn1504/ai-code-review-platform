@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { Bot, Send, User, Loader2, Sparkles } from "lucide-react";
 
 const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
@@ -17,7 +17,6 @@ const starters = [
 export default function ChatPage() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
-  const [codeContext, setCodeContext] = useState("");
   const [loading, setLoading] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
   const token = typeof window !== "undefined" ? localStorage.getItem("token") : "";
@@ -34,13 +33,14 @@ export default function ChatPage() {
       const r = await fetch(`${API}/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-        body: JSON.stringify({ question, codeContext, history: messages.slice(-10) }),
+        body: JSON.stringify({ question, codeContext: "", history: messages.slice(-10) }),
       });
       const data = await r.json();
       if (!r.ok) throw new Error(data.error || "Chat failed");
       setMessages((prev) => [...prev, { role: "assistant", content: data.answer }]);
-    } catch (err: any) {
-      setMessages((prev) => [...prev, { role: "assistant", content: `Error: ${err.message}` }]);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "Chat failed";
+      setMessages((prev) => [...prev, { role: "assistant", content: `Error: ${msg}` }]);
     } finally { setLoading(false); }
   };
 

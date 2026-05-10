@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ShieldAlert, ShieldCheck, AlertTriangle, Info, Lock, Database, Key, Globe } from "lucide-react";
+import { AlertTriangle, Info, Lock, Database, Key, Globe } from "lucide-react";
 
 const risks = [
   { id: 1, severity: "critical", title: "Unsanitized SQL Query", file: "db/queries.ts", line: 45, desc: "User input passed directly into SQL string. Vulnerable to SQL injection.", category: "SQL Injection" },
@@ -41,7 +41,6 @@ export default function SecurityPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Risk Score */}
         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
           className="glass-panel p-6 flex flex-col items-center justify-center text-center">
           <div className="relative w-36 h-36 mb-4">
@@ -68,7 +67,6 @@ export default function SecurityPage() {
           </div>
         </motion.div>
 
-        {/* Vulnerability list */}
         <div className="lg:col-span-2 space-y-3">
           {risks.map((r, i) => (
             <motion.div key={r.id} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }}
